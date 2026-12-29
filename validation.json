@@ -1,0 +1,85 @@
+{
+  "checked_on": "2026-12-29",
+  "python_tests": {
+    "passed": 13,
+    "skipped": 0,
+    "includes": "PostGIS and pgRouting in a transaction-scoped schema"
+  },
+  "javascript_tests": {
+    "passed": 6,
+    "skipped": 0
+  },
+  "python_compile": "Supported Python modules and tests passed. Historical Python 2 scripts excluded.",
+  "database_integrity": {
+    "fresh_build": "passed",
+    "input_events": 192042,
+    "runs_checked": 8,
+    "details": "reproduction/results/database-validation.json"
+  },
+  "legacy_arithmetic_equivalence": {
+    "sample_sources": 64,
+    "max_absolute_error": 6.938893903907228e-18,
+    "checks": "Original unmodified arixel worker, mocked neighbor retrieval, same graph distances, full 24-hour axis before output mask."
+  },
+  "routing_equivalence": {
+    "sources": 24,
+    "midpoint_distances": 279,
+    "max_error_m": 0.0,
+    "pgrouting_batch_seconds": 0.06977300019934773,
+    "scipy_batch_seconds": 0.0025035827420651913,
+    "scope": "same bounded driving-distance workload; excludes graph construction and import"
+  },
+  "routing_cache": {
+    "entries_recomputed": 543648,
+    "max_error_m": 0.0,
+    "checks": "Sparse row offsets, column indices and all stored distances match a fresh bounded Dijkstra calculation."
+  },
+  "frontend_numerical_validation": {
+    "configurations": 6,
+    "lixels_per_case": 1095,
+    "raw_counts": "exact",
+    "max_absolute_error": 9.821377183749647e-10,
+    "details": "revisit/results/frontend-numerical-validation.json"
+  },
+  "frontend_builds": {
+    "reproduction": "passed",
+    "revisit": "passed using the existing investigation and dashboard HTML",
+    "warning": "Vite reported JavaScript chunks larger than 500 kB with Three.js bundled."
+  },
+  "browser_validation": {
+    "browser": "Chrome 159.0.8154.113 via Playwright",
+    "viewports_px": [
+      [
+        1330,
+        1060
+      ],
+      [
+        390,
+        844
+      ]
+    ],
+    "reports": [
+      "reproduction/report.html",
+      "revisit/explorer.html"
+    ],
+    "checks": [
+      "Desktop and mobile map rendering without horizontal overflow",
+      "Coverage, hourly selections, pooled count inspection, change maps and figure dialog",
+      "Explorer export preview and report tab switching",
+      "Close-up map, investigation and dashboard in Vite development, static build and offline package"
+    ],
+    "page_errors": 0
+  },
+  "poster_render": {
+    "dimensions_px": [
+      4800,
+      7800
+    ],
+    "corrected_reference_max_error": 8.881784197001252e-16,
+    "different_pixels_from_previous_renderer": 0,
+    "different_pixels_from_archived_print": 186,
+    "maximum_rgb_channel_difference": 1,
+    "archived_print_changed": false
+  },
+  "annual_snapshot": "CSV and count cache hashes, accepted annual totals, matched-period subsets and partial 2026 equality passed."
+}

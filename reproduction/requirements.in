@@ -1,0 +1,10 @@
+# Direct dependencies shared by the reconstruction, explorer and poster.
+fonttools
+matplotlib
+numpy
+pillow
+psycopg[binary]
+pyproj
+requests
+scipy
+shapely

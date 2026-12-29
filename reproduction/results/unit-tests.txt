@@ -1,0 +1,18 @@
+test_correction_stages_and_output_mask_are_independent (tests.test_estimator.EstimateTests.test_correction_stages_and_output_mask_are_independent) ... ok
+test_event_quality_preserves_annual_data_without_a_valid_hour (tests.test_estimator.EstimateTests.test_event_quality_preserves_annual_data_without_a_valid_hour) ... ok
+test_product_kernel_with_implicit_diagonal_and_disconnected_road (tests.test_estimator.EstimateTests.test_product_kernel_with_implicit_diagonal_and_disconnected_road) ... ok
+test_profile_compares_full_fields_and_respects_viewport (tests.test_estimator.EstimateTests.test_profile_compares_full_fields_and_respects_viewport) ... ok
+test_calendar_gaps_and_midnight (tests.test_estimator.KernelTests.test_calendar_gaps_and_midnight) ... ok
+test_invalid_parameters (tests.test_estimator.KernelTests.test_invalid_parameters) ... ok
+test_normalization_shape_and_support (tests.test_estimator.KernelTests.test_normalization_shape_and_support) ... ok
+test_import_snap_route_smooth_and_resume (tests.test_integration.DatabaseTests.test_import_snap_route_smooth_and_resume) ... ok
+test_reconstruct_poster_from_saved_counts_and_geometry (tests.test_integration.FrozenDataTests.test_reconstruct_poster_from_saved_counts_and_geometry) ... ok
+test_offline_bundle_preserves_nested_html_and_scripts (tests.test_integration.ReportTests.test_offline_bundle_preserves_nested_html_and_scripts) ... ok
+test_cache_rejects_stale_geometry_or_invalid_values (tests.test_network.RoutingTests.test_cache_rejects_stale_geometry_or_invalid_values) ... ok
+test_closed_loop_reaches_its_only_junction_once (tests.test_network.RoutingTests.test_closed_loop_reaches_its_only_junction_once) ... ok
+test_route_follows_bends_and_excludes_nearby_disconnected_edges (tests.test_network.RoutingTests.test_route_follows_bends_and_excludes_nearby_disconnected_edges) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.834s
+
+OK
