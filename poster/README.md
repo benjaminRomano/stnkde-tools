@@ -1,6 +1,6 @@
 # New York City · Traffic Collisions
 
-[Download the final full-resolution PNG](New-York-City-Traffic-Collisions-16x26.png). This is the selected **01 · Current composition**, with the logarithmic scale and approved Civic Atlas typography. The new standalone renderer reproduces its RGB pixels exactly; neither the poster layout nor the report was changed while packaging it.
+[Download the final full-resolution PNG](New-York-City-Traffic-Collisions-16x26.png). This is the selected **01 · Current composition**, with the logarithmic scale and approved Civic Atlas typography. The archived print remains the reference for the standalone renderer.
 
 ![Final collision atlas](New-York-City-Traffic-Collisions-16x26.png)
 
@@ -14,7 +14,7 @@ The poster pools **187,281 accepted Manhattan collisions** from NYC Open Data, *
 4. Positive densities use the original continuous blue–cyan–yellow–orange–red palette. The selected mapping is `log1p(density) / log1p(5.60221994929095)`, fixed to the approved composition's maximum. It preserves order while expanding visible differences at low/moderate values. Color is not proportional to raw collision counts or risk. The compact **Collision Density** legend deliberately uses Low/High rather than count labels.
 5. Matplotlib draws opaque network strokes over muted contextual roads. The geographic extent is frozen in the render receipt. Baskerville Bold supplies the masthead and legend, with tracked capitals for **TRAFFIC COLLISIONS**; Baskerville Regular supplies the attribution. An ivory background, double hairline border and restrained footer complete the civic atlas composition.
 
-The renderer checks source hashes and the geometry/radius fingerprint before computing values. Its default corrected field agrees with the stored analytical reference with **zero maximum absolute error**. The final PNG matches the regenerated image pixel for pixel; details are in [validation.json](validation.json).
+The renderer verifies source hashes, road geometry and routing radius before computing the field. It compares the default corrected field with the stored reference to an absolute tolerance of `1e-12`. The [original validation](validation.json) recorded a pixel-identical render. In the [latest Apple Silicon check](../validation.json), the previous and updated renderers produced identical pixels to each other. Both differed from the archived PNG by one channel level in 186 of 37,440,000 pixels.
 
 ## Render from the frozen bundle
 

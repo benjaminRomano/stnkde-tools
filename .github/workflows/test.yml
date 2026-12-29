@@ -1,0 +1,35 @@
+name: STNKDE tests
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: reproduction/requirements.lock.txt
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - run: python -m pip install -r reproduction/requirements.lock.txt
+      - run: docker compose -f reproduction/compose.yaml up -d --wait
+      - name: Test estimators, frozen data, PostGIS and pgRouting
+        env:
+          STNKDE_TEST_DSN: host=127.0.0.1 port=55437 dbname=stnkde user=postgres password=stnkde-local-only
+        run: python -m unittest discover -v
+      - run: node --test tests/*.test.mjs
+      - name: Build both reports
+        run: |
+          npm --prefix reproduction/site ci
+          npm --prefix reproduction/site run build
+          python reproduction/package_report.py
+          npm --prefix revisit/site ci
+          npm --prefix revisit/site run build
+          python revisit/package_explorer.py

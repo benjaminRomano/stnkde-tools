@@ -1,16 +1,16 @@
 {
-  "name": "stnkde-reproduction-report",
+  "name": "stnkde-queensboro-explorer",
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite --host 127.0.0.1 --port 5177 --strictPort",
+    "dev": "vite --host 127.0.0.1 --port 5178 --strictPort",
     "build": "vite build --base ./",
-    "preview": "vite preview --host 127.0.0.1 --port 5177 --strictPort"
+    "preview": "vite preview --host 127.0.0.1 --port 5178 --strictPort"
   },
   "dependencies": {
-    "three": "0.186.1"
+    "three": "0.188.0"
   },
   "devDependencies": {
-    "vite": "8.3.2"
+    "vite": "8.4.6"
   }
 }

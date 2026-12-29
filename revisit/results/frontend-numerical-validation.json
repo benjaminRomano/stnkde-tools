@@ -10,7 +10,7 @@
       "metric": "injury",
       "bandwidth": 75,
       "kernel": "quartic",
-      "max_absolute_error": 4.0006793711189204e-10,
+      "max_absolute_error": 4.000679336424451e-10,
       "lixels_checked": 1095,
       "raw_counts": "exact",
       "calendar_days": 365
@@ -36,7 +36,7 @@
       "metric": "injury",
       "bandwidth": 50,
       "kernel": "quartic",
-      "max_absolute_error": 2.5918417477337197e-11,
+      "max_absolute_error": 2.5918417585757414e-11,
       "lixels_checked": 1095,
       "raw_counts": "exact",
       "calendar_days": 2556

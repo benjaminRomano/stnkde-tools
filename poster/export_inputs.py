@@ -1,4 +1,5 @@
 """Export aggregate poster inputs from a rebuilt reproduction database."""
+
 from pathlib import Path
 import hashlib
 import json
@@ -10,28 +11,33 @@ import shapely
 
 ROOT = Path(__file__).resolve().parent
 REPRODUCTION = ROOT.parent / "reproduction"
-sys.path.insert(0, str(REPRODUCTION))
-from pipeline import DSN
+if not __package__:
+    sys.path.insert(0, str(ROOT.parent))
+
+from reproduction.estimator import H
+from reproduction.network import graph_fingerprint
+from reproduction.pipeline import DSN
 
 
 def main():
     with psycopg.connect(DSN) as conn:
         rows = conn.execute("SELECT id,ST_AsBinary(geom) FROM repro.lixel ORDER BY id").fetchall()
+        if not rows or any(lid != i for i, (lid, _) in enumerate(rows, start=1)):
+            raise ValueError("Expected contiguous one-based lixel IDs")
         counts = np.zeros(len(rows))
-        for lid, count in conn.execute("""
+        for lid, count in conn.execute(
+            """
             SELECT a.lixel_id,count(*) FROM repro.assignment a
             JOIN repro.event e ON e.id=a.event_id
             WHERE a.method='exact' AND a.accepted AND e.year BETWEEN 2012 AND 2017
             GROUP BY a.lixel_id
-        """):
+        """
+        ):
             counts[lid - 1] = count
-    assert all(lid == i + 1 for i, (lid, _) in enumerate(rows))
-    fingerprint = hashlib.sha256(
-        b"".join(bytes(geometry) for _, geometry in rows) + b"|100.0|midpoint-v1"
-    ).hexdigest()
-    assert fingerprint == json.loads(
-        (REPRODUCTION / "results/distances.metadata.json").read_text()
-    )["graph_sha256"]
+    fingerprint = graph_fingerprint((geometry for _, geometry in rows), H)
+    cached = json.loads((REPRODUCTION / "results/distances.metadata.json").read_text())
+    if fingerprint != cached["graph_sha256"]:
+        raise ValueError("Poster geometry differs from the reconstructed network")
     lines = [np.asarray(shapely.from_wkb(bytes(wkb)).coords)[:, :2] for _, wkb in rows]
     folder = ROOT / "data"
     folder.mkdir(exist_ok=True)

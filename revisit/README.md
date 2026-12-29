@@ -43,16 +43,24 @@ Seven conservation/calendar/graph checks passed. `validate_frontend.py` checks t
 
 The evidence readers use canonical Data Analytics artifacts and its official portable builder. Dashboard verification passed for 30 blocks/7 charts; narrative verification passed for 29 blocks/4 native charts/4 custom network-map blocks, source dialogs and 1440/390 px layouts. A later specialized static-extraction pass timed out even on the previously verified narrative file. The final report retains the previously verified chart SVGs after checking identical chart specifications and datasets, then passes the official source-equality/browser verifier. Cache reuse is fingerprint-gated in `package_evidence.mjs`; ordinary charts use the canonical reader, while network geometry is custom SVG/Canvas/Three.js.
 
-UI evidence and remaining limits are in `results/browser-qa.json`. Original numerical validation remains in `../reproduction/results/`. `figures/report-tab.jpg` and `figures/report-mobile.jpg` show the implemented Report tab.
+See the [latest checks](../validation.json), [numerical comparisons](results/frontend-numerical-validation.json) and [original browser review](results/browser-qa.json). The Report tab is shown at [desktop](figures/report-tab.jpg) and [phone](figures/report-mobile.jpg) widths.
 
 ## Rebuild
 
-First rebuild or reuse the common PostGIS graph with `../reproduction/run_reproduction.py`. Use its pinned Python requirements and running local Docker database. Then:
+Run these commands from the repository root with Node 24. The development server and offline packager both read `revisit/results/` and the two saved HTML readers. To preview the explorer using those files, run
 
 ```sh
-/path/to/python run_revisit.py --build
+npm --prefix revisit/site ci
+npm --prefix revisit/site run dev
 ```
 
-Node 24 works; JavaScript versions are locked. `DATA_ANALYTICS_PLUGIN_ROOT` can point to an installed Data Analytics plugin directory for rebuilding canonical evidence HTML. The default resolves the version used in this session under the user's Codex plugin cache. This dependency is needed only to rebuild the evidence readers; the delivered HTML is portable.
+Open [the local explorer](http://127.0.0.1:5178/#maps). To package your changes using the same data and readers, use the [Python environment](../README.md#run-the-tests) and run
+
+```sh
+npm --prefix revisit/site run build
+.venv/bin/python revisit/package_explorer.py
+```
+
+To recompute the analysis, first [rebuild the common PostGIS graph](../README.md#rebuild-the-analysis). Run `.venv/bin/python revisit/run_revisit.py` to regenerate the tables, check the JavaScript estimator and prepare the evidence files. Adding `--build` also regenerates the HTML readers and packages the explorer. This last step needs the Data Analytics plugin. Set `DATA_ANALYTICS_PLUGIN_ROOT` to its installation directory if it differs from the path in `package_evidence.mjs`.
 
 The download helper reuses the bundled checksum-verified snapshot. Fetching different source records requires a separate input directory and fresh analysis schema. The narrative is authored around this frozen snapshot; review and update its numerical claims if inputs change. Never reuse old chart SVGs for changed datasets: the rendering fingerprint rejects them.

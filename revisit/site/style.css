@@ -3,3 +3,16 @@
 .study-tabs{display:flex;gap:8px;margin:0 0 25px;border-bottom:1px solid var(--line);padding-bottom:10px}.study-tabs button{font-size:15px;padding:12px 20px}.study-tabs button[aria-selected=true]{color:white;background:#1d3c55;border-color:#1d3c55}.story-tools{display:flex;justify-content:space-between;align-items:center;gap:20px;font-size:13px;border-bottom:1px solid var(--line);padding-bottom:15px}#report-panel{padding:0;border:0;margin:0}#story{width:100%;height:1500px;border:0;display:block}#report-panel .story-tools p{margin:0}@media(max-width:720px){.study-tabs button{font-size:13px;padding:11px}.story-tools{flex-wrap:wrap}.story-tools p{flex-basis:100%}}
 
 .story-masthead{padding:34px 12px 38px;max-width:1080px;margin:auto;border-bottom:3px double #1d3c55}.story-masthead p{font-size:11px;letter-spacing:2px;color:#52677b}.story-masthead h1{font-family:Georgia,serif;font-weight:700;font-size:48px;line-height:1.12;letter-spacing:-1px;max-width:900px}.story-masthead div{font:17px/1.6 Georgia,serif;color:#4b6175;max-width:780px}#story,#dashboard{color-scheme:light}#export-dialog{height:auto;max-height:96vh;overflow:auto}#export-image{display:block;width:100%;height:auto}@media(max-width:720px){.story-masthead h1{font-size:34px}.story-masthead{padding:25px 0}}
+
+/* Keep embedded charts at their actual width while their tab is inactive.
+   A display:none ancestor sends zero-sized resize events to the chart reader. */
+#report-panel[hidden],
+#explore-panel[hidden] {
+  display: block !important;
+  visibility: hidden;
+  height: 0;
+  overflow: hidden;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}

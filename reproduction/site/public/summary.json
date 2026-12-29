@@ -62,7 +62,7 @@
   },
   "versions": {
     "postgres": "PostgreSQL 18.3 (Debian 18.3-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
-    "postgis": "POSTGIS=\"3.6.3 3d12666\" [EXTENSION] PGSQL=\"180\" GEOS=\"3.13.1-CAPI-1.19.2\" PROJ=\"9.6.0 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.6.0) LIBXML=\"2.9.14\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.1\" WAGYU=\"0.5.0 (Internal)\" TOPOLOGY",
+    "postgis": "POSTGIS=\"3.6.3 3d12666\" [EXTENSION] PGSQL=\"180\" GEOS=\"3.13.1-CAPI-1.19.2\" PROJ=\"9.6.0 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.6.0) LIBXML=\"2.9.14\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.1\" WAGYU=\"0.5.0 (Internal)\"",
     "pgrouting": "4.0.1"
   },
   "quality": {
@@ -76,17 +76,19 @@
   "assignment_changes": {
     "different_lixel": 43820,
     "rejected_over_100m": 13,
-    "maximum_nearest_distance_m": 5445.527478290479
+    "maximum_nearest_distance_m": 5445.527478290326
   },
   "timings_seconds": {
-    "import_inputs": 0.0238,
-    "create_lixels": 0.0044,
-    "assign_events": 0.0008,
-    "network_distances": 0.3668,
-    "validate_routes": 0.0933,
-    "validate_repository_arithmetic": 0.0201,
-    "compute_density_stages": 0.7658,
-    "persist_results": 0.0072
+    "import_inputs": 2.1218,
+    "create_lixels": 3.9893,
+    "assignment_bbox": 13.7623,
+    "assignment_exact": 14.8476,
+    "assign_events": 28.9466,
+    "network_distances": 3.146,
+    "validate_routes": 0.0734,
+    "validate_repository_arithmetic": 0.0384,
+    "compute_density_stages": 0.708,
+    "persist_results": 16.0189
   },
   "timing_note": "Resumable execution: completed database phases and matching graph caches are reused. These timings are not a cold-start whole-pipeline benchmark.",
   "validation": {
@@ -94,8 +96,8 @@
       "sources": 24,
       "midpoint_distances": 279,
       "max_error_m": 0.0,
-      "pgrouting_batch_seconds": 0.08904662495478988,
-      "scipy_batch_seconds": 0.0023210420040413737,
+      "pgrouting_batch_seconds": 0.06977300019934773,
+      "scipy_batch_seconds": 0.0025035827420651913,
       "scope": "same bounded driving-distance workload; excludes graph construction and import"
     },
     "repository_arithmetic": {
@@ -104,7 +106,8 @@
       "checks": "Original unmodified arixel worker, mocked neighbor retrieval, same graph distances, full 24-hour axis before output mask."
     },
     "analytical_tests": {
-      "passed": 8,
+      "passed": 13,
+      "skipped": 0,
       "log": "results/unit-tests.txt"
     },
     "database_integrity": {
@@ -176,7 +179,7 @@
       "density_sum_change_percent": 166.2649789202411,
       "sum_absolute_change": 7500.0162529083345,
       "relative_l1_change_percent": 247.17685516442654,
-      "formula_only_change_on_original_cells_percent": -38.48716409979058,
+      "formula_only_change_on_original_cells_percent": -38.4871640997906,
       "top_one_percent_overlap_percent": 24.9031007751938,
       "note": "Sum of sampled cell densities is a comparison statistic, not a probability or an integrated network mass."
     },
@@ -213,8 +216,8 @@
       "corrected_positive_cells": 539267,
       "restored_positive_zero_count_cells": 474133,
       "density_sum_change_percent": 278.95992140004256,
-      "sum_absolute_change": 9146.672273056478,
-      "relative_l1_change_percent": 343.22422759857204,
+      "sum_absolute_change": 9146.67227305648,
+      "relative_l1_change_percent": 343.22422759857216,
       "formula_only_change_on_original_cells_percent": -46.520325666590324,
       "top_one_percent_overlap_percent": 27.38282669250333,
       "note": "Sum of sampled cell densities is a comparison statistic, not a probability or an integrated network mass."

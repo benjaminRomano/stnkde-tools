@@ -22,10 +22,10 @@ This is an approximate historical-data reconstruction, not recovery of the origi
 * 15,755 current NYS road features selected by Manhattan county attributes. Deterministic planar noding on a 1 m grid produces 34,408 lixels, including 1,095 intersecting the bridge viewport.
 * Contextual roads outside Manhattan are cartographic background only; they never enter network density calculations.
 * PostgreSQL 18.3, PostGIS 3.6.3 and pgRouting 4.0.1, using the official pgRouting Docker image pinned by digest. The image runs under amd64 emulation on this Apple Silicon machine.
-* Python 3.13; exact Python versions in `requirements.lock.txt`. Three.js 0.186.1 and Vite 8.3.2; JavaScript versions in `site/package-lock.json`.
+* Python 3.13; exact Python versions in `requirements.lock.txt`. Three.js 0.188.0 and Vite 8.4.6; JavaScript versions in `site/package-lock.json`.
 * URLs, retrieval time and SHA-256 hashes: `data/sources.json`. The data snapshot is bundled, so future source changes need not alter this reconstruction.
 
-The original clone was commit `be8555c014e2c6cac81f316c13c9bac680a4f593`. `legacy/` preserves its unmodified scripts as an arithmetic reference. `pipeline.py` is the working modern replacement; the original scripts still contain their historical bugs and are not the supported execution path.
+The original clone was commit `be8555c014e2c6cac81f316c13c9bac680a4f593`. The [root scripts](../compute_arixel_densities.py) preserve the original arithmetic. `pipeline.py` is the working modern replacement; the original scripts still contain their historical bugs and are not the supported execution path.
 
 ## Correction stages
 
@@ -50,7 +50,7 @@ On cells originally displayed, changing only the spatial argument reduces summed
 
 The corrected full-map sum increases because the original sparse export intentionally omitted smoothed zero-count cells. This is compatible with the formula-only decrease. Sums of sampled densities are comparison statistics, not conserved probability mass or exposure-adjusted crash rates.
 
-In the bridge viewport, evening/morning sampled-intensity ratio decreases from **1.45 to 1.31**, comparing 15–17 against 08–10. The peak moves from 17:00 to 16:00. Thus the qualitative evening pattern survives in this reconstructed dataset, while its magnitude and exact timing change. This is not a statistical test of the paper's original data.
+In the bridge viewport, the evening-to-morning ratio of summed intensity is **1.309 for the baseline and 1.312 for the correction**. Both peak at **16:00**. The profile sums all 1,095 lixels on both sides and compares 15:00–17:59 with 08:00–10:59. Using the historical sparse export for the baseline alone moves its apparent peak to 17:00 because it discards smoothed values at unoccupied cells. The matched comparison isolates the calculation changes from that display choice.
 
 All before/after figures share a numerical color scale. The default caps at the shared positive-value 99th percentile; higher values use red. The maximum option avoids capping. Change maps have a separate symmetric, explicitly labeled scale. Year and hour figures use different scales because their temporal units differ. Layer spacing is visual exaggeration and does not enter the estimator. Partial 2012 and 2017 coverage prevents interpreting raw annual comparisons as changes in crash risk.
 
@@ -60,24 +60,24 @@ The modern schema separates datasets, lixel sets, assignments and analysis runs.
 
 Spatial GiST indexes support exact KNN event matching. A sparse midpoint graph and bounded Dijkstra replace repeated per-event database routing. Matrix multiplication aggregates spatial and temporal kernels without repeated neighbor queries. Canonical distance pairs have both source and target lookup support. Zero-count density is stored as an analytical result independently of the observed count.
 
-One local, sampled driving-distance workload took approximately 0.08 s in pgRouting and 0.001 s in SciPy, excluding import and graph construction. These are local observations, not a whole-pipeline speedup claim. `results/summary.json` labels resumable timings explicitly; already-completed phases are reused.
+The [run summary](results/summary.json) records the time each routing engine took for the same sample of starting points. This comparison excludes data import and graph construction. Previously completed phases take less time on a resumed run.
 
 ## Validation
 
-* Eight analytical tests pass: kernel normalization/support, invalid bandwidth, actual calendar gaps, midnight wrap, spatial decay, self-lixel temporal smoothing, hand-summed estimator equivalence, and network rather than straight-line distance.
+* The [test suite](../tests/) checks hand-calculated weights, calendar gaps, midnight wrap, sparse self paths, loop and disconnected roads, cache validation and frozen poster data. The optional PostGIS test imports a small network, checks snap ties and the distance threshold, compares routes with pgRouting, then verifies that a repeated run preserves counts. [Test commands](../README.md#run-the-tests) work from the repository root.
 * SciPy agrees with pgRouting on all 279 reachable midpoint distances from 24 deterministic sampled sources; maximum error is zero at reported precision. This validates the reconstructed midpoint graph, not equivalence to the missing 2017 topology.
 * Optimized baseline agrees with the unmodified original arixel worker on 64 source fixtures over the full hourly axis; maximum absolute difference is `6.94e-18`. Neighbor SQL is mocked with actual reconstructed graph distances. The original sparse output mask is applied separately.
 * Database checks account for every input record, conserve accepted raw counts in all eight runs, verify lixel lengths and completed statuses, retain positive zero-count output, and check that exported arrays are finite/nonnegative.
 * Browser checks cover correction stages, all views, slider, shared scales, camera synchronization, inspection, PNG export, embedded images and 390 px mobile layout. Browser console checks on the standalone report show no warnings/errors.
 
-Evidence is in `results/summary.json`, `results/database-validation.json`, `results/unit-tests.txt`, `results/bridge_temporal_profile.json` and `results/browser-qa.json`.
+See the [latest checks](../validation.json), [database checks](results/database-validation.json), [test log](results/unit-tests.txt) and [hourly profile](results/bridge_temporal_profile.json). The [original browser checks](results/browser-qa.json) document the earlier release.
 
 ## Rebuild the analysis
 
-Use Docker, Python 3.13 and Node 22.19 or newer (Node 24 also works). From this directory:
+Use Docker, Python 3.13 and Node 24. Run the following from this directory.
 
 ```sh
-python3 -m venv .venv
+python3.13 -m venv .venv
 .venv/bin/pip install -r requirements.lock.txt
 docker compose up -d --wait
 .venv/bin/python run_reproduction.py --build
@@ -85,11 +85,17 @@ docker compose up -d --wait
 
 The default connection is a localhost-only database on port 55437, user `postgres`, database `stnkde`, password `stnkde-local-only`. `STNKDE_DSN` can override it. The compose configuration is for this isolated local reproduction.
 
-The original session's running database is container `stnkde-reproduction-01a0`, which already uses port 55437. To reuse it, skip `docker compose up`. To rebuild in a separate fresh database while retaining it, use a different compose port and matching DSN. Do not run two containers on the same port.
+When that port already hosts the same service, skip the Compose command. To include the isolated database integration test during the rebuild, set `STNKDE_TEST_DSN` as shown in the [database test instructions](../README.md#run-the-database-integration-test).
+
+To update the Python lock, edit the direct packages in `requirements.in` and run the following from the repository root.
+
+```sh
+uv pip compile --upgrade --python-version 3.13 --universal reproduction/requirements.in -o reproduction/requirements.lock.txt
+```
 
 Bundled inputs are used by default. `--download` fetches missing inputs and verifies existing cached inputs; it preserves the original retrieval time. Fetching a new snapshot should use a separate output directory with no prior inputs or page caches. Reconstructing different inputs requires a fresh database; checksum mismatch raises an error instead of silently reusing stale tables. Schema/parameters are intentionally fixed to the recovered experiment, rather than exposed as arbitrary command-line options.
 
-The runner regenerates `large_figures.py` after the analytical figures. The hourly plates use a 500 m frame around the bridge exit and an estimated −35° rotation. The static cube uses 12 m display spacing, 10 m strips and a closer camera. Figure 3 uses a closer estimated city frame; its planar bandwidth remains an explicitly labeled approximation. All generated PNGs are embedded in `report.html`. Vector SVGs are supplied for Figures 2 and 5. Original reference framing, input geometry and class breaks remain unavailable, so visual resemblance is not proof of numerical equivalence to the paper.
+The runner uses `large_figures.py` to render the matched maps, the planar background and the hourly profile in one pass. The hourly plates use a 500 m frame around the bridge exit and an estimated −35° rotation. The static cube uses 12 m display spacing, 10 m strips and a closer camera. Figure 3 uses a closer estimated city frame; its planar bandwidth remains an explicitly labeled approximation. All generated PNGs are embedded in `report.html`. Vector SVGs are supplied for Figures 2 and 5. Original reference framing, input geometry and class breaks remain unavailable, so visual resemblance is not proof of numerical equivalence to the paper.
 
 The extended **2013–2025 complete-year** study is in `../revisit/`. Serve the parent outputs directory to make cross-links work: `python3 -m http.server 8878 --bind 127.0.0.1 --directory ..`, then visit `/reproduction/report.html` or `/revisit/explorer.html`. Its Report tab contains the source-backed investigation.
 

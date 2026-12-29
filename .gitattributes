@@ -1,7 +1,6 @@
 # Preserve checksum-verified CSV bytes, including their original CRLF endings.
 *.csv -text whitespace=cr-at-eol
-# Historical sources and rendered SVG/HTML retain their original whitespace.
-reproduction/legacy/** whitespace=-blank-at-eol,-blank-at-eof
+# Rendered SVG/HTML retain their original whitespace.
 *.svg whitespace=-blank-at-eol,-blank-at-eof
 reproduction/report.html whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab
 revisit/explorer.html whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab
